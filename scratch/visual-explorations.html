@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cüraa BlendLab Pro 2.0 — Layout Explorations</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #EFECE6; color: #141414; padding: 40px; }
+    .header { text-align: center; margin-bottom: 40px; }
+    .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+    .header p { color: #71717A; font-size: 15px; }
+
+    .comparison { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; max-width: 1400px; margin: 0 auto; }
+    .direction-card { background: #FFFFFF; border-radius: 12px; border: 1px solid #E5E5E5; overflow: hidden; box-shadow: 0 4px 20px rgba(0,0,0,0.06); }
+    .direction-header { padding: 20px 24px; border-bottom: 1px solid #E5E5E5; background: #FAF9F6; display: flex; justify-content: space-between; align-items: center; }
+    .direction-title { font-size: 18px; font-weight: 700; }
+    .badge { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .badge-a { background: #EAE6DF; color: #141414; }
+    .badge-b { background: #FF003C; color: #FFFFFF; }
+    .preview-frame { padding: 24px; background: #F8F6F2; min-height: 800px; }
+
+    /* Wireframe Styles */
+    .wire-section { border: 1px dashed #D4D4D8; background: #FFFFFF; border-radius: 8px; padding: 20px; margin-bottom: 20px; }
+    .wire-tag { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; color: #FF003C; margin-bottom: 8px; text-transform: uppercase; }
+    .wire-h { font-size: 20px; font-weight: 700; margin-bottom: 8px; line-height: 1.2; }
+    .wire-p { font-size: 12px; color: #71717A; line-height: 1.5; margin-bottom: 12px; }
+    .wire-split { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: center; }
+    .wire-box { background: #F4F2ED; border: 1px solid #E5E5E5; border-radius: 6px; height: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center; font-size: 11px; color: #71717A; text-align: center; padding: 10px; }
+    .wire-table { width: 100%; border-collapse: collapse; font-size: 11px; margin-top: 10px; }
+    .wire-table td { padding: 6px 0; border-bottom: 1px solid #E5E5E5; }
+    .wire-table td:last-child { text-align: right; font-weight: 600; color: #141414; }
+
+    /* Hotspot styles for B */
+    .hotspot-stage { position: relative; height: 220px; background: #141414; border-radius: 8px; color: #FFF; display: flex; align-items: center; justify-content: center; }
+    .hotspot-pin { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: #FF003C; border: 2px solid #FFF; font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .pin-1 { top: 25%; left: 45%; }
+    .pin-2 { top: 50%; left: 35%; }
+    .pin-3 { top: 75%; left: 55%; }
+
+    .specs-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 12px; padding-top: 12px; border-top: 1px solid #E5E5E5; }
+    .spec-item { font-size: 10px; }
+    .spec-val { font-size: 14px; font-weight: 700; color: #141414; display: block; }
+    .spec-lbl { color: #71717A; text-transform: uppercase; font-size: 9px; }
+
+    .meta-list { list-style: none; padding: 20px 24px; font-size: 13px; line-height: 1.6; border-top: 1px solid #E5E5E5; background: #FFFFFF; }
+    .meta-list li { margin-bottom: 6px; display: flex; }
+    .meta-list strong { width: 140px; color: #71717A; font-weight: 500; }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <h1>Cüraa BlendLab Pro 2.0 — Product Storytelling Architecture</h1>
+    <p>Comparative Design Review: Two distinct human-crafted directions for Experiences 01, 02, and 03</p>
+  </div>
+
+  <div class="comparison">
+    <!-- Direction A -->
+    <div class="direction-card">
+      <div class="direction-header">
+        <div>
+          <div class="direction-title">Direction A — Editorial Product Catalogue</div>
+          <div style="font-size: 12px; color: #71717A;">Smeg / Fellow Products Philosophy · Quiet Luxury</div>
+        </div>
+        <span class="badge badge-a">Catalogue Spread</span>
+      </div>
+      <div class="preview-frame">
+        <!-- Exp 01 -->
+        <div class="wire-section">
+          <div class="wire-tag">01 / Culinary Extraction</div>
+          <div class="wire-split">
+            <div>
+              <div class="wire-h">Blending.<br><span style="color:#FF003C">Reinvented.</span></div>
+              <div class="wire-p">Co-engineered with Chef Sanjyot Keer. High-torque pure copper winding maintaining constant velocity under load.</div>
+              <div style="border-left: 2px solid #FF003C; padding-left: 8px; font-size: 11px; font-style: italic; color: #52525B; margin-bottom: 12px;">
+                "Traditional Indian cooking demands brutal torque... engineered to never stall."
+              </div>
+              <div class="specs-row">
+                <div class="spec-item"><span class="spec-val">1200W</span><span class="spec-lbl">Motor</span></div>
+                <div class="spec-item"><span class="spec-val">22K</span><span class="spec-lbl">RPM</span></div>
+                <div class="spec-item"><span class="spec-val">SUS304</span><span class="spec-lbl">Blades</span></div>
+                <div class="spec-item"><span class="spec-val">2-YR</span><span class="spec-lbl">Warranty</span></div>
+              </div>
+            </div>
+            <div class="wire-box">
+              <strong>FIG. 1.0 — DUAL TRITAN™ SET</strong>
+              <span>Clean studio shot with hairline frame</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exp 02 -->
+        <div class="wire-section">
+          <div class="wire-tag">02 / Technical Engineering</div>
+          <div class="wire-h">Mechanical Precision. Zero Compromise.</div>
+          <div class="wire-p">Two-column architectural anatomy comparing the power unit and blade dynamics.</div>
+          <div class="wire-split">
+            <div>
+              <div class="wire-box" style="height: 120px;">[1200W Beast Motor Render]</div>
+              <table class="wire-table">
+                <tr><td>Core Material</td><td>100% Pure Heavy-Gauge Copper</td></tr>
+                <tr><td>Heat Dissipation</td><td>Dual High-Velocity Vortex Vents</td></tr>
+                <tr><td>Coupler Assembly</td><td>High-Durometer Metal Gear</td></tr>
+              </table>
+            </div>
+            <div>
+              <div class="wire-box" style="height: 120px;">[6-Leaf SUS304 Blade Vortex]</div>
+              <table class="wire-table">
+                <tr><td>Blade Grade</td><td>Laser-Hardened Food SUS304</td></tr>
+                <tr><td>Vessel Capacity</td><td>1000ml + 700ml Tritan™ Jars</td></tr>
+                <tr><td>Safety Protocol</td><td>Dual-Stage Interlocking Microswitch</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exp 03 -->
+        <div class="wire-section">
+          <div class="wire-tag">03 / Real Kitchen Experience</div>
+          <div class="wire-h">What Will You Blend Today?</div>
+          <div class="wire-p">Tested across 5 authentic Indian culinary culinary textures.</div>
+          <div class="wire-split">
+            <div class="wire-box" style="height: 140px;">
+              <strong>CHEF SANJYOT KEER KITCHEN TEST</strong>
+              <span>Pulverizing Salem Turmeric & Coconut Chutney</span>
+            </div>
+            <div>
+              <div style="display: flex; gap: 6px; margin-bottom: 8px;">
+                <span style="font-size: 10px; font-weight: 700; background: #141414; color: #FFF; padding: 4px 8px; border-radius: 4px;">Smoothies</span>
+                <span style="font-size: 10px; font-weight: 600; background: #E5E5E5; color: #52525B; padding: 4px 8px; border-radius: 4px;">Dry Spices</span>
+                <span style="font-size: 10px; font-weight: 600; background: #E5E5E5; color: #52525B; padding: 4px 8px; border-radius: 4px;">Nut Butters</span>
+                <span style="font-size: 10px; font-weight: 600; background: #E5E5E5; color: #52525B; padding: 4px 8px; border-radius: 4px;">Chutneys</span>
+              </div>
+              <div class="wire-box" style="height: 100px;">
+                [Dynamic Recipe Texture Photography]
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="meta-list">
+        <li><strong>Aesthetic Style:</strong> Editorial Monograph, Warm Ivory, Hairline Architecture</li>
+        <li><strong>Est. Total Height:</strong> ~1,580px across all 3 experiences</li>
+        <li><strong>Key Advantage:</strong> Instant readability, zero clutter, high luxury appliance authority</li>
+        <li><strong>Interaction:</strong> Subtle 200ms texture crossfades, smooth anchor navigation</li>
+      </ul>
+    </div>
+
+    <!-- Direction B -->
+    <div class="direction-card">
+      <div class="direction-header">
+        <div>
+          <div class="direction-title">Direction B — Interactive Engineering Showcase</div>
+          <div style="font-size: 12px; color: #71717A;">Vitamix / Dyson Philosophy · Precision Hardware Schematics</div>
+        </div>
+        <span class="badge badge-b">Interactive Anatomy</span>
+      </div>
+      <div class="preview-frame">
+        <!-- Exp 01 -->
+        <div class="wire-section">
+          <div class="wire-tag">01 / Mechanical Overview</div>
+          <div style="text-align: center; margin-bottom: 12px;">
+            <div class="wire-h">Engineering Commercial Torque for the Home.</div>
+            <div class="wire-p" style="max-width: 480px; margin: 0 auto 12px auto;">An uncompromising breakdown of high-velocity culinary physics.</div>
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 2fr 1fr; gap: 12px; align-items: center;">
+            <div style="text-align: right; font-size: 11px;">
+              <strong style="display: block; color: #FF003C;">1200W MOTOR</strong>
+              <span style="color: #71717A;">Pure copper winding with commercial thermal dissipation</span>
+            </div>
+            <div class="wire-box" style="height: 150px;">
+              [Centered Machine Cutaway Render]
+            </div>
+            <div style="text-align: left; font-size: 11px;">
+              <strong style="display: block; color: #FF003C;">22,000 RPM</strong>
+              <span style="color: #71717A;">Vortex velocity pulling dense ingredients into blade plane</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exp 02 -->
+        <div class="wire-section">
+          <div class="wire-tag">02 / Interactive Hotspot Blueprint</div>
+          <div class="wire-h">Inspect Every Sub-System.</div>
+          <div class="wire-p">Click an active hotspot to explore precision tolerances and internal metallurgy.</div>
+          <div class="wire-split">
+            <div class="hotspot-stage">
+              <span style="font-size: 11px; color: #A1A1AA;">[Interactive Blender Schematic]</span>
+              <div class="hotspot-pin pin-1">1</div>
+              <div class="hotspot-pin pin-2">2</div>
+              <div class="hotspot-pin pin-3">3</div>
+            </div>
+            <div>
+              <div style="background: #141414; color: #FFF; padding: 14px; border-radius: 6px; font-size: 11px;">
+                <div style="color: #FF003C; font-weight: 700; text-transform: uppercase; margin-bottom: 4px;">HOTSPOT 01: HEAVY-DUTY COUPLER</div>
+                <p style="color: #D4D4D8; margin-bottom: 8px;">Direct-drive high-durometer composite teeth designed to absorb instant peak startup torque without shearing.</p>
+                <div style="border-top: 1px solid #333; padding-top: 6px; display: flex; justify-content: space-between; color: #A1A1AA;">
+                  <span>Tolerance: &plusmn;0.05mm</span>
+                  <span style="color: #FFF; font-weight: 700;">Tested to 10,000 Cycles</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Exp 03 -->
+        <div class="wire-section">
+          <div class="wire-tag">03 / Console & Velocity Simulation</div>
+          <div class="wire-h">Precision Mode Console Simulator</div>
+          <div class="wire-p">Select a culinary preset to simulate angular speed and Indian recipe outcomes.</div>
+          <div style="display: flex; gap: 8px; margin-bottom: 12px; justify-content: center;">
+            <button style="border: 1px solid #FF003C; background: #FF003C; color: #FFF; padding: 6px 14px; border-radius: 6px; font-size: 11px; font-weight: 700;">[SMART BLEND] 45s</button>
+            <button style="border: 1px solid #D4D4D8; background: #FFF; color: #141414; padding: 6px 14px; border-radius: 6px; font-size: 11px; font-weight: 700;">[PULSE BLEND]</button>
+            <button style="border: 1px solid #D4D4D8; background: #FFF; color: #141414; padding: 6px 14px; border-radius: 6px; font-size: 11px; font-weight: 700;">[POWER BLEND] 60s</button>
+          </div>
+          <div class="wire-split">
+            <div class="wire-box" style="height: 110px;">
+              <strong>RPM SPEED GRAPH</strong>
+              <span style="color: #FF003C;">Ramps to 22,000 RPM in 1.8s</span>
+            </div>
+            <div class="wire-box" style="height: 110px;">
+              <strong>OUTCOME</strong>
+              <span>Idli Batter & Silk Coconut Puree (0 chunks)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <ul class="meta-list">
+        <li><strong>Aesthetic Style:</strong> Precision Engineering Blueprint, Carbon Accents, Interactive Hotspots</li>
+        <li><strong>Est. Total Height:</strong> ~1,450px across all 3 experiences</li>
+        <li><strong>Key Advantage:</strong> Demonstrates internal engineering rigor; extremely persuasive for technical buyers</li>
+        <li><strong>Interaction:</strong> Clickable anatomy pins, console preset simulator, speed ramp graphs</li>
+      </ul>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,139 @@
+{
+  "meta": {
+    "name": "Cüraa Design System Tokens (Figma Mirror)",
+    "version": "1.0.0",
+    "concept": "Blend Beyond Ordinary",
+    "updatedAt": "2026-11-28T08:30:00Z"
+  },
+  "color": {
+    "primitive": {
+      "red": {
+        "50": "#FFF1F3",
+        "100": "#FFE1E6",
+        "200": "#FFC7D1",
+        "300": "#FFA0B0",
+        "400": "#FF6B85",
+        "500": "#FF003C",
+        "600": "#E60036",
+        "700": "#C2002E",
+        "800": "#9E0025",
+        "900": "#7A001D"
+      },
+      "neutral": {
+        "white": "#FFFFFF",
+        "ivory": "#F8F6F2",
+        "cream": "#F2EFE9",
+        "zinc50": "#FAFAFA",
+        "zinc100": "#F4F4F5",
+        "zinc200": "#E4E4E7",
+        "zinc300": "#D4D4D8",
+        "zinc400": "#A1A1AA",
+        "zinc500": "#71717A",
+        "zinc600": "#52525B",
+        "zinc700": "#3F3F46",
+        "zinc800": "#27272A",
+        "zinc900": "#18181B",
+        "carbon": "#141414",
+        "black": "#0B0B0C"
+      },
+      "feedback": {
+        "success": "#16834B",
+        "successLight": "#ECFDF3",
+        "error": "#DC2626",
+        "errorLight": "#FEF2F2",
+        "warning": "#B45309",
+        "warningLight": "#FFFBEB",
+        "info": "#2563EB",
+        "infoLight": "#EFF6FF"
+      }
+    },
+    "semantic": {
+      "brand": {
+        "primary": "#FF003C",
+        "primaryHover": "#E60036",
+        "primaryActive": "#C2002E",
+        "subtle": "#FFF1F3"
+      },
+      "background": {
+        "primary": "#FFFFFF",
+        "secondary": "#F8F6F2",
+        "tertiary": "#F2EFE9",
+        "inverse": "#141414",
+        "inverseSubtle": "#18181B"
+      },
+      "surface": {
+        "default": "#FFFFFF",
+        "hover": "#FAFAFA",
+        "pressed": "#F4F4F5",
+        "muted": "#F8F6F2",
+        "inverse": "#141414"
+      },
+      "text": {
+        "primary": "#141414",
+        "secondary": "#71717A",
+        "tertiary": "#A1A1AA",
+        "inverse": "#FFFFFF",
+        "brand": "#FF003C"
+      },
+      "border": {
+        "subtle": "#E4E4E7",
+        "default": "#E5E5E5",
+        "strong": "#A1A1AA",
+        "focus": "#FF003C",
+        "inverse": "#27272A"
+      },
+      "status": {
+        "success": "#16834B",
+        "error": "#DC2626",
+        "warning": "#B45309",
+        "info": "#2563EB"
+      }
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "heading": "'Anek Latin', 'Anek Devanagari', 'Anek', sans-serif",
+      "body": "'General Sans', -apple-system, BlinkMacSystemFont, sans-serif"
+    },
+    "scale": {
+      "displayXL": { "fontSize": "96px", "lineHeight": "1.05", "fontWeight": "600", "letterSpacing": "-0.03em" },
+      "display": { "fontSize": "80px", "lineHeight": "1.05", "fontWeight": "600", "letterSpacing": "-0.025em" },
+      "h1": { "fontSize": "64px", "lineHeight": "1.1", "fontWeight": "600", "letterSpacing": "-0.02em" },
+      "h2": { "fontSize": "48px", "lineHeight": "1.15", "fontWeight": "600", "letterSpacing": "-0.015em" },
+      "h3": { "fontSize": "32px", "lineHeight": "1.2", "fontWeight": "500", "letterSpacing": "-0.01em" },
+      "h4": { "fontSize": "24px", "lineHeight": "1.3", "fontWeight": "500", "letterSpacing": "0em" },
+      "h5": { "fontSize": "20px", "lineHeight": "1.4", "fontWeight": "500", "letterSpacing": "0em" },
+      "bodyLarge": { "fontSize": "18px", "lineHeight": "1.6", "fontWeight": "400", "letterSpacing": "0em" },
+      "bodyRegular": { "fontSize": "16px", "lineHeight": "1.6", "fontWeight": "400", "letterSpacing": "0em" },
+      "bodySmall": { "fontSize": "14px", "lineHeight": "1.5", "fontWeight": "400", "letterSpacing": "0.01em" },
+      "button": { "fontSize": "16px", "lineHeight": "1.4", "fontWeight": "600", "letterSpacing": "0.01em" },
+      "navigation": { "fontSize": "14px", "lineHeight": "1.4", "fontWeight": "500", "letterSpacing": "0.01em" },
+      "label": { "fontSize": "14px", "lineHeight": "1.4", "fontWeight": "500", "letterSpacing": "0.02em" },
+      "caption": { "fontSize": "12px", "lineHeight": "1.5", "fontWeight": "400", "letterSpacing": "0.02em" }
+    }
+  },
+  "spacing": {
+    "4": 4,
+    "8": 8,
+    "12": 12,
+    "16": 16,
+    "20": 20,
+    "24": 24,
+    "32": 32,
+    "40": 40,
+    "48": 48,
+    "64": 64,
+    "80": 80,
+    "96": 96,
+    "120": 120,
+    "128": 128
+  },
+  "radius": {
+    "none": 0,
+    "sm": 4,
+    "md": 8,
+    "lg": 12,
+    "xl": 16,
+    "full": 9999
+  }
+}

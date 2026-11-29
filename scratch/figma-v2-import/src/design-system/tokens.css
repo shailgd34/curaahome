@@ -1,0 +1,94 @@
+:root {
+  /* Primitive Colors */
+  --color-primitive-red-500: #FF003C;
+  --color-primitive-carbon: #141414;
+  --color-primitive-ivory: #F8F6F2;
+  --color-primitive-white: #FFFFFF;
+  --color-primitive-zinc500: #71717A;
+  --color-primitive-zinc200: #E4E4E7;
+  --color-primitive-success: #16834B;
+  --color-primitive-error: #DC2626;
+  --color-primitive-warning: #B45309;
+
+  /* Semantic Brand Tokens */
+  --color-brand-primary: #FF003C;
+  --color-brand-primary-hover: #E60036;
+  --color-brand-primary-active: #C2002E;
+  --color-brand-subtle: #FFF1F3;
+
+  /* Semantic Background Tokens */
+  --color-bg-primary: #FFFFFF;
+  --color-bg-secondary: #F8F6F2;
+  --color-bg-tertiary: #F2EFE9;
+  --color-bg-inverse: #141414;
+  --color-bg-inverse-subtle: #18181B;
+
+  /* Semantic Surface Tokens */
+  --color-surface-default: #FFFFFF;
+  --color-surface-hover: #FAFAFA;
+  --color-surface-pressed: #F4F4F5;
+  --color-surface-muted: #F8F6F2;
+  --color-surface-inverse: #141414;
+
+  /* Semantic Text Tokens */
+  --color-text-primary: #141414;
+  --color-text-secondary: #71717A;
+  --color-text-tertiary: #A1A1AA;
+  --color-text-inverse: #FFFFFF;
+  --color-text-brand: #FF003C;
+
+  /* Semantic Border Tokens */
+  --color-border-subtle: #E4E4E7;
+  --color-border-default: #E5E5E5;
+  --color-border-strong: #A1A1AA;
+  --color-border-focus: #FF003C;
+  --color-border-inverse: #27272A;
+
+  /* Semantic Status Tokens */
+  --color-status-success: #16834B;
+  --color-status-error: #DC2626;
+  --color-status-warning: #B45309;
+  --color-status-info: #2563EB;
+
+  /* Typography Font Families */
+  --font-heading: 'Instrument Sans', sans-serif;
+  --font-body: 'Instrument Sans', sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+
+  /* Spacing Scale */
+  --space-0: 0px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-48: 48px;
+  --space-64: 64px;
+  --space-80: 80px;
+  --space-96: 96px;
+  --space-120: 120px;
+  --space-128: 128px;
+
+  /* Radii */
+  --radius-none: 0px;
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* Motion Tokens */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-standard: 250ms;
+  --duration-moderate: 400ms;
+  --duration-cinematic: 700ms;
+  
+  --ease-standard: cubic-bezier(0.2, 0.0, 0.2, 1);
+  --ease-entrance: cubic-bezier(0.0, 0.0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0.0, 1, 1);
+  --ease-cinematic: cubic-bezier(0.16, 1, 0.3, 1);
+}

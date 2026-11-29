@@ -1,0 +1,423 @@
+import React, { useState } from 'react';
+import { Star, ShieldCheck, CheckCircle2, ChevronRight, X, PenLine } from 'lucide-react';
+import { cn } from '@/utils/cn';
+
+export interface ReviewItem {
+  id: string;
+  name: string;
+  rating: number;
+  title: string;
+  content: string;
+  date: string;
+  verified: boolean;
+  photos?: string[];
+}
+
+export const VERIFIED_REVIEWS: ReviewItem[] = [
+  {
+    id: 'rev-1',
+    name: 'Parth Thaker',
+    rating: 5,
+    date: '3 days ago',
+    title: 'Solid engineering and zero countertop vibration',
+    content:
+      'Recommended for daily heavy grinding. Smooth idli batter, roasted garam masala, velvet coffee and fruit purees without any vibration or heating issues on our quartz slab. The 1200W motor liquefies coconut in under 20 seconds.',
+    verified: true,
+    photos: [
+      '/assets/reviews/imgi_39_034d1e6f-35bf-4e1c-87be-a64870e79ead_1_thumbnail.webp',
+    ],
+  },
+  {
+    id: 'rev-2',
+    name: 'Preeti Kapoor',
+    rating: 5,
+    date: '1 week ago',
+    title: 'Master wet grinder and daily cooking companion',
+    content:
+      'Co-created with Chef Sanjyot Keer and you can feel it in the little details. Dosa batter in seconds and surprisingly low noise and vibration. The Tritan travel jars mean I make my breakfast smoothie and drink right out of the jar.',
+    verified: true,
+  },
+  {
+    id: 'rev-3',
+    name: 'Meghana Poojari',
+    rating: 5,
+    date: '2 weeks ago',
+    title: 'Really happy to have BlendLab Pro 2.0',
+    content:
+      'Grinds tough Salem turmeric root and frozen berries in 15 seconds flat. Solid engineering, easy 10-second self cleaning with warm water, and zero leakage around the blade assembly.',
+    verified: true,
+    photos: [
+      '/assets/reviews/imgi_43_5073fcb2-a0ad-4dc7-b6b9-048935325b0f_0_thumbnail.webp',
+    ],
+  },
+  {
+    id: 'rev-4',
+    name: 'Aravindan M Warrier',
+    rating: 5,
+    date: '3 weeks ago',
+    title: 'The red colour looks stylish and premium',
+    content:
+      'The 1200W motor grinds anything into a silky smooth texture in seconds. Chef Sanjyot Keer’s design is top notch. Delivery was fast and doorstep warranty registration took only 2 minutes.',
+    verified: true,
+  },
+  {
+    id: 'rev-5',
+    name: 'Deepa Kaur',
+    rating: 5,
+    date: '1 month ago',
+    title: 'BlendLab Pro 2.0 is an indispensable tool',
+    content:
+      'Easy to use with the LED timer and pre-set pulse blend modes. Best investment for modern kitchens. Stainless steel blades crush ice like powdery snow.',
+    verified: true,
+    photos: [
+      '/assets/variants/imgi_293_blp2-red-web-24324f387528b4c8.webp',
+    ],
+  },
+  {
+    id: 'rev-6',
+    name: 'Sharib Ansari',
+    rating: 4,
+    date: '1 month ago',
+    title: 'Very good quality, tremendous power',
+    content:
+      'Tritan jars are super thick and high grade. Motor has tremendous power. Slightly loud on top speed, but that is expected with a commercial 1200W copper engine.',
+    verified: true,
+  },
+];
+
+const CUSTOMER_PHOTOS = [
+  '/assets/reviews/imgi_39_034d1e6f-35bf-4e1c-87be-a64870e79ead_1_thumbnail.webp',
+  '/assets/reviews/imgi_43_5073fcb2-a0ad-4dc7-b6b9-048935325b0f_0_thumbnail.webp',
+  '/assets/variants/imgi_293_blp2-red-web-24324f387528b4c8.webp',
+  '/assets/chef/imgi_243_7-1-e5c3dda4df62843d.webp',
+  '/Images/version02/Red Blender with Fresh Fruit and Smoothie-1.png',
+  '/Images/version02/Vibrant Coriander Chutney Still Life-5.png',
+];
+
+const RATING_BREAKDOWN = [
+  { star: 5, pct: 98, count: 104 },
+  { star: 4, pct: 2, count: 2 },
+  { star: 3, pct: 0, count: 0 },
+  { star: 2, pct: 0, count: 0 },
+  { star: 1, pct: 0, count: 0 },
+];
+
+export const ProductReviewsSection: React.FC = () => {
+  const [filter, setFilter] = useState<'all' | 'photos' | '5' | '4'>('all');
+  const [lightboxImg, setLightboxImg] = useState<string | null>(null);
+  const [expandedReviews, setExpandedReviews] = useState<Record<string, boolean>>({});
+  const [visibleCount, setVisibleCount] = useState(3);
+  const [isWriteModalOpen, setIsWriteModalOpen] = useState(false);
+
+  const toggleExpand = (id: string) => {
+    setExpandedReviews((prev) => ({ ...prev, [id]: !prev[id] }));
+  };
+
+  const filteredReviews = VERIFIED_REVIEWS.filter((item) => {
+    if (filter === 'photos') return !!item.photos && item.photos.length > 0;
+    if (filter === '5') return item.rating === 5;
+    if (filter === '4') return item.rating === 4;
+    return true;
+  });
+
+  return (
+    <section
+      id="reviews"
+      aria-label="Customer Reviews & Ratings"
+      className="w-full bg-[#F7F5F1] py-20 lg:py-28 border-b border-[#E0DDD8] select-none"
+    >
+      <div className="max-w-[1440px] mx-auto px-6 md:px-10 xl:px-[70px]">
+        
+        {/* 1. Asymmetric Editorial Heading & Overall Rating */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-end pb-12 border-b border-[#E0DDD8]">
+          <div className="lg:col-span-7">
+            <span className="text-[12px] font-bold text-[#FF003C] uppercase tracking-wider block mb-2">
+              Verified Culinary Experience
+            </span>
+            <h2 className="font-heading font-extrabold text-4xl sm:text-5xl lg:text-6xl text-[#141414] leading-[1.05]">
+              Real kitchens.<br />
+              <span className="text-[#141414]">Real opinions.</span>
+            </h2>
+          </div>
+
+          <div className="lg:col-span-5 flex flex-col sm:flex-row sm:items-center justify-between lg:justify-end gap-6">
+            <div className="flex items-baseline gap-3">
+              <span className="font-heading font-black text-6xl sm:text-7xl lg:text-[76px] text-[#FF003C] leading-none">
+                4.9
+              </span>
+              <div className="flex flex-col">
+                <div className="flex items-center text-[#FF003C] gap-0.5">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-4 w-4 fill-current stroke-current" />
+                  ))}
+                </div>
+                <span className="font-body text-[13px] text-[#666666] mt-1 font-medium">
+                  Based on 106 verified buyers
+                </span>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setIsWriteModalOpen(true)}
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-[6px] bg-[#141414] hover:bg-neutral-800 text-white font-body text-[13.5px] font-semibold transition-colors cursor-pointer"
+            >
+              <PenLine className="h-4 w-4" />
+              <span>Write a Review</span>
+            </button>
+          </div>
+        </div>
+
+        {/* 2. Customer Photography Gallery (Horizontal Strip with Minimal Radius) */}
+        <div className="py-10 border-b border-[#E0DDD8]">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-heading font-bold text-[17px] text-[#141414]">
+              Customer Photos from Everyday Kitchens
+            </h3>
+            <span className="text-[12.5px] font-body text-[#666666]">
+              Click image to expand
+            </span>
+          </div>
+
+          <div className="flex items-center gap-3 overflow-x-auto scrollbar-none py-1">
+            {CUSTOMER_PHOTOS.map((img, idx) => (
+              <button
+                key={idx}
+                type="button"
+                onClick={() => setLightboxImg(img)}
+                aria-label="View customer photo"
+                className="relative h-28 w-28 sm:h-32 sm:w-32 rounded-[6px] overflow-hidden shrink-0 border border-[#E0DDD8] hover:border-[#141414] transition-colors cursor-pointer group"
+              >
+                <img
+                  src={img}
+                  alt="Customer usage review photo"
+                  className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  loading="lazy"
+                />
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 3. Breakdown & Review Filters Row */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 py-10 border-b border-[#E0DDD8]">
+          {/* Rating Breakdown Bars */}
+          <div className="lg:col-span-5 space-y-2">
+            <span className="font-body text-[13px] font-bold text-[#141414] block mb-2">
+              Rating Breakdown
+            </span>
+            {RATING_BREAKDOWN.map((item) => (
+              <div key={item.star} className="flex items-center gap-3 text-[12.5px] font-body">
+                <span className="w-12 text-[#666666]">{item.star} Stars</span>
+                <div className="flex-1 h-2 bg-neutral-200 rounded-[2px] overflow-hidden">
+                  <div
+                    className="h-full bg-[#FF003C]"
+                    style={{ width: `${item.pct}%` }}
+                  />
+                </div>
+                <span className="w-10 text-right text-[#666666] font-medium">{item.pct}%</span>
+              </div>
+            ))}
+          </div>
+
+          {/* Simple Text-Based Filters */}
+          <div className="lg:col-span-7 flex flex-col justify-center">
+            <span className="font-body text-[13px] font-bold text-[#141414] block mb-2.5">
+              Filter Customer Reviews
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              {[
+                { id: 'all', label: 'All Reviews (106)' },
+                { id: 'photos', label: 'With Photos' },
+                { id: '5', label: '5 Stars (104)' },
+                { id: '4', label: '4 Stars (2)' },
+              ].map((btn) => (
+                <button
+                  key={btn.id}
+                  type="button"
+                  onClick={() => setFilter(btn.id as any)}
+                  className={cn(
+                    'px-3.5 py-1.5 rounded-[4px] font-body text-[13px] font-medium transition-colors border cursor-pointer',
+                    filter === btn.id
+                      ? 'bg-[#141414] text-white border-[#141414]'
+                      : 'bg-white text-[#666666] border-[#E0DDD8] hover:text-[#141414] hover:border-neutral-400'
+                  )}
+                >
+                  {btn.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 4. Editorial Reviews List with Crisp 1px Horizontal Dividers */}
+        <div className="divide-y divide-[#E0DDD8]">
+          {filteredReviews.slice(0, visibleCount).map((review) => {
+            const isExpanded = expandedReviews[review.id];
+            return (
+              <div key={review.id} className="py-7 sm:py-8 space-y-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div className="flex items-center gap-3">
+                    <div className="flex items-center text-[#FF003C] gap-0.5">
+                      {[...Array(review.rating)].map((_, i) => (
+                        <Star key={i} className="h-3.5 w-3.5 fill-current stroke-current" />
+                      ))}
+                    </div>
+                    <h4 className="font-heading font-bold text-[17px] sm:text-[18px] text-[#141414]">
+                      {review.title}
+                    </h4>
+                  </div>
+                  <span className="font-body text-[12px] text-[#666666]">
+                    {review.date}
+                  </span>
+                </div>
+
+                {/* Review Body */}
+                <p className="font-body text-[15px] text-[#141414]/90 leading-relaxed max-w-4xl">
+                  {isExpanded || review.content.length <= 180
+                    ? review.content
+                    : `${review.content.slice(0, 180)}...`}
+                  {review.content.length > 180 && (
+                    <button
+                      type="button"
+                      onClick={() => toggleExpand(review.id)}
+                      className="ml-2 font-semibold text-[#FF003C] hover:underline cursor-pointer"
+                    >
+                      {isExpanded ? 'Read less' : 'Read more'}
+                    </button>
+                  )}
+                </p>
+
+                {/* Optional Customer Attached Image */}
+                {review.photos && review.photos.length > 0 && (
+                  <div className="pt-1 flex items-center gap-2">
+                    {review.photos.map((photo, pIdx) => (
+                      <button
+                        key={pIdx}
+                        type="button"
+                        onClick={() => setLightboxImg(photo)}
+                        className="h-16 w-16 rounded-[4px] overflow-hidden border border-[#E0DDD8] hover:border-[#141414] cursor-pointer"
+                      >
+                        <img
+                          src={photo}
+                          alt="Customer uploaded review attachment"
+                          className="h-full w-full object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Author & Verified Buyer Badge */}
+                <div className="pt-1 flex items-center gap-2 text-[13px] font-body">
+                  <span className="font-semibold text-[#141414]">{review.name}</span>
+                  {review.verified && (
+                    <span className="inline-flex items-center gap-1 text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded-[3px] text-[11px] font-medium">
+                      <CheckCircle2 className="h-3 w-3 text-emerald-600" />
+                      <span>Verified Buyer</span>
+                    </span>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Load More Button */}
+        {visibleCount < filteredReviews.length && (
+          <div className="pt-8 text-center">
+            <button
+              type="button"
+              onClick={() => setVisibleCount((prev) => prev + 3)}
+              className="px-6 py-2.5 rounded-[6px] border border-[#141414] bg-white hover:bg-neutral-100 text-[#141414] font-body text-[14px] font-semibold transition-colors cursor-pointer"
+            >
+              Load More Reviews ({filteredReviews.length - visibleCount} remaining)
+            </button>
+          </div>
+        )}
+
+      </div>
+
+      {/* Lightbox Modal */}
+      {lightboxImg && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4">
+          <button
+            type="button"
+            onClick={() => setLightboxImg(null)}
+            className="absolute top-4 right-4 h-10 w-10 rounded-full bg-white/20 hover:bg-white text-white hover:text-black flex items-center justify-center transition-colors cursor-pointer"
+          >
+            <X className="h-5 w-5" />
+          </button>
+          <img
+            src={lightboxImg}
+            alt="Customer review large view"
+            className="max-h-[85vh] max-w-full rounded-[6px] object-contain shadow-2xl"
+          />
+        </div>
+      )}
+
+      {/* Write Review Modal */}
+      {isWriteModalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4">
+          <div className="w-full max-w-lg bg-white rounded-[8px] p-6 shadow-2xl border border-[#E0DDD8]">
+            <div className="flex items-center justify-between pb-3 border-b border-[#E0DDD8]">
+              <h3 className="font-heading font-bold text-xl text-[#141414]">
+                Write a Verified Review
+              </h3>
+              <button
+                type="button"
+                onClick={() => setIsWriteModalOpen(false)}
+                className="text-[#666666] hover:text-[#141414] cursor-pointer"
+              >
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                alert('Thank you for sharing your cooking experience! Your review will appear after quick verification.');
+                setIsWriteModalOpen(false);
+              }}
+              className="py-4 space-y-4 font-body text-[14px]"
+            >
+              <div>
+                <label className="block text-[#141414] font-medium mb-1">Your Rating</label>
+                <div className="flex items-center gap-1 text-[#FF003C]">
+                  {[...Array(5)].map((_, i) => (
+                    <Star key={i} className="h-6 w-6 fill-current cursor-pointer" />
+                  ))}
+                </div>
+              </div>
+              <div>
+                <label className="block text-[#141414] font-medium mb-1">Review Title</label>
+                <input
+                  type="text"
+                  required
+                  placeholder="Summarize your experience"
+                  className="w-full h-11 px-3 border border-[#E0DDD8] rounded-[6px] text-sm focus:outline-none focus:border-[#FF003C]"
+                />
+              </div>
+              <div>
+                <label className="block text-[#141414] font-medium mb-1">Your Feedback</label>
+                <textarea
+                  rows={4}
+                  required
+                  placeholder="Share details about what you cooked and how the blender performed..."
+                  className="w-full p-3 border border-[#E0DDD8] rounded-[6px] text-sm focus:outline-none focus:border-[#FF003C]"
+                />
+              </div>
+              <button
+                type="submit"
+                className="w-full h-12 bg-[#FF003C] hover:bg-[#D90033] text-white font-semibold rounded-[6px] cursor-pointer"
+              >
+                Submit Review
+              </button>
+            </form>
+          </div>
+        </div>
+      )}
+    </section>
+  );
+};
+
+export default ProductReviewsSection;
