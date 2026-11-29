@@ -23,60 +23,58 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      <div className={cn('relative w-full', className)}>
-        {/* Compact Promotional Announcement Bar (Black - scrolls naturally, hidden on scroll) */}
-        <AnnouncementBar />
+      {/* Compact Promotional Announcement Bar (Black - scrolls naturally, hidden on scroll) */}
+      <AnnouncementBar />
 
-        {/* Sticky Red Header (Height: 4rem / 64px, stays fixed at top-0 on scroll) */}
-        <div className="sticky top-0 z-50 w-full bg-brand shadow-sm">
-          {/* Desktop Header */}
-          <header className="hidden lg:block relative z-50 w-full bg-brand border-b border-white/10">
-            <div className="w-full px-6 md:px-10 xl:px-[70px] flex h-16 items-center justify-between">
-              {/* Left: Authentic White Cüraa Brand Logo from Image */}
-              <div className="flex items-center shrink-0">
-                <a
-                  href="/"
-                  aria-label="Cüraa — Return to homepage"
-                  className="inline-flex items-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded py-1"
-                >
-                  <img
-                    src="/assets/brand/logo-white.png"
-                    alt="Cüraa"
-                    className="h-[26px] md:h-[28px] w-auto object-contain select-none"
-                  />
-                </a>
-              </div>
-
-              {/* Center: White Navigation Links with 16px Font Size & Subtle Underline */}
-              <DesktopNavigation
-                isMegaMenuOpen={isMegaMenuOpen}
-                onToggleMegaMenu={() => setIsMegaMenuOpen((prev) => !prev)}
-                onCloseMegaMenu={() => setIsMegaMenuOpen(false)}
-              />
-
-              {/* Right: Search, Account & Shopping Bag */}
-              <HeaderActions
-                onSearchClick={() => setIsSearchOpen(true)}
-                onCartClick={() => alert('Shopping Bag Drawer will open here.')}
-                cartCount={cartCount}
-              />
+      {/* Sticky Red Header (Height: 4rem / 64px, stays fixed at top-0 across the entire page scroll) */}
+      <div className={cn('sticky top-0 z-50 w-full bg-brand shadow-sm', className)}>
+        {/* Desktop Header */}
+        <header className="hidden lg:block relative z-50 w-full bg-brand border-b border-white/10">
+          <div className="w-full px-6 md:px-10 xl:px-[70px] flex h-16 items-center justify-between">
+            {/* Left: Authentic White Cüraa Brand Logo from Image */}
+            <div className="flex items-center shrink-0">
+              <a
+                href="/"
+                aria-label="Cüraa — Return to homepage"
+                className="inline-flex items-center focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-white rounded py-1"
+              >
+                <img
+                  src="/assets/brand/logo-white.png"
+                  alt="Cüraa"
+                  className="h-[26px] md:h-[28px] w-auto object-contain select-none"
+                />
+              </a>
             </div>
 
-            {/* Attached White Editorial Mega Menu */}
-            <MegaMenu
-              isOpen={isMegaMenuOpen}
-              onClose={() => setIsMegaMenuOpen(false)}
+            {/* Center: White Navigation Links with 16px Font Size & Subtle Underline */}
+            <DesktopNavigation
+              isMegaMenuOpen={isMegaMenuOpen}
+              onToggleMegaMenu={() => setIsMegaMenuOpen((prev) => !prev)}
+              onCloseMegaMenu={() => setIsMegaMenuOpen(false)}
             />
-          </header>
 
-          {/* Dedicated Mobile Header (Red background with white logo & icons) */}
-          <MobileHeader
-            onMenuClick={() => setIsMobileMenuOpen(true)}
-            onSearchClick={() => setIsSearchOpen(true)}
-            onCartClick={() => alert('Shopping Bag Drawer will open here.')}
-            cartCount={cartCount}
+            {/* Right: Search, Account & Shopping Bag */}
+            <HeaderActions
+              onSearchClick={() => setIsSearchOpen(true)}
+              onCartClick={() => alert('Shopping Bag Drawer will open here.')}
+              cartCount={cartCount}
+            />
+          </div>
+
+          {/* Attached White Editorial Mega Menu */}
+          <MegaMenu
+            isOpen={isMegaMenuOpen}
+            onClose={() => setIsMegaMenuOpen(false)}
           />
-        </div>
+        </header>
+
+        {/* Dedicated Mobile Header (Red background with white logo & icons) */}
+        <MobileHeader
+          onMenuClick={() => setIsMobileMenuOpen(true)}
+          onSearchClick={() => setIsSearchOpen(true)}
+          onCartClick={() => alert('Shopping Bag Drawer will open here.')}
+          cartCount={cartCount}
+        />
       </div>
 
       {/* Clean Global Search Overlay */}
