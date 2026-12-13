@@ -46,6 +46,7 @@ export const FOOTER_SECTIONS: FooterSection[] = [
       { label: 'Cancellation Policy', href: '/policies/cancellation-policy' },
       { label: 'Refund Policy', href: '/policies/refund-policy' },
       { label: 'Privacy Policy', href: '/policies/privacy-policy' },
+      { label: 'Delete Your Account', href: '/delete-account' },
       { label: 'Terms of Use', href: '/policies/terms-of-service' },
       { label: 'Return Policy', href: '/policies/refund-policy' },
       { label: 'Shipping Policy', href: '/policies/shipping-policy' },

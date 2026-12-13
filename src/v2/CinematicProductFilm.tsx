@@ -496,7 +496,7 @@ export const CinematicProductFilm: React.FC = () => {
               <div className="absolute inset-0 bg-[#FF003C]/10 blur-2xl rounded-full scale-75 pointer-events-none" />
               <img
                 ref={ctrlImgRef}
-                src="/Images/Blender Control Panel Close-Up.png"
+                src="/Images/blender-control-panel.png"
                 alt="Cüraa BlendLab Pro 2.0 Smart Digital Interface"
                 draggable={false}
                 className="max-h-[250px] sm:max-h-[280px] lg:max-h-[300px] w-auto object-contain drop-shadow-[0_25px_50px_rgba(0,0,0,0.85)] select-none relative z-10 will-change-transform"
@@ -586,7 +586,7 @@ export const CinematicProductFilm: React.FC = () => {
           <div className="flex md:hidden flex-col items-center w-full max-w-md px-4">
             <div className="relative w-full flex items-center justify-center my-4">
               <img
-                src="/Images/Blender Control Panel Close-Up.png"
+                src="/Images/blender-control-panel.png"
                 alt="Control Panel"
                 className="max-h-[220px] w-auto object-contain drop-shadow-xl"
               />
@@ -643,7 +643,7 @@ export const CinematicProductFilm: React.FC = () => {
               <div className="absolute inset-0 bg-[#FF003C]/10 blur-3xl rounded-full scale-75 pointer-events-none" />
               <img
                 ref={anatomyImgRef}
-                src="/Images/Red and Black Blender Component Set.png"
+                src="/Images/red-black-blender-components.png"
                 alt="Cüraa BlendLab Pro 2.0 Full Component Set"
                 draggable={false}
                 className="max-h-[300px] sm:max-h-[340px] lg:max-h-[380px] w-auto object-contain drop-shadow-[0_25px_60px_rgba(0,0,0,0.9)] select-none relative z-10 will-change-transform"
@@ -733,7 +733,7 @@ export const CinematicProductFilm: React.FC = () => {
           <div className="flex md:hidden flex-col items-center w-full max-w-md px-4">
             <div className="relative w-full flex items-center justify-center my-4">
               <img
-                src="/Images/Red and Black Blender Component Set.png"
+                src="/Images/red-black-blender-components.png"
                 alt="Cüraa BlendLab Pro 2.0 Components"
                 className="max-h-[220px] w-auto object-contain drop-shadow-xl"
               />

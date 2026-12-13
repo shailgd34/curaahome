@@ -12,8 +12,9 @@ import Footer from '@/components/footer/Footer';
 import ComponentLibraryPage from '@/pages/ComponentLibraryPage';
 import UxResearchPage from '@/pages/UxResearchPage';
 import V2Page from '@/v2/V2Page';
+import V3Page from '@/v3/V3Page';
 
-type ViewMode = 'pdp' | 'v2' | 'components' | 'research';
+type ViewMode = 'v3' | 'pdp' | 'v2' | 'components' | 'research';
 
 export function App() {
   const [currentView, setCurrentView] = useState<ViewMode>(() => {
@@ -21,7 +22,8 @@ export function App() {
     if (hash.includes('components')) return 'components';
     if (hash.includes('research') || hash.includes('ux')) return 'research';
     if (hash.includes('v1') || hash.includes('legacy')) return 'pdp';
-    return 'v2';
+    if (hash.includes('v2')) return 'v2';
+    return 'v3';
   });
 
   useEffect(() => {
@@ -33,8 +35,10 @@ export function App() {
         setCurrentView('research');
       } else if (hash.includes('v1') || hash.includes('legacy')) {
         setCurrentView('pdp');
-      } else {
+      } else if (hash.includes('v2')) {
         setCurrentView('v2');
+      } else {
+        setCurrentView('v3');
       }
     };
 
@@ -44,7 +48,12 @@ export function App() {
 
   return (
     <div className="min-h-screen flex flex-col bg-white font-body relative">
-      {/* VIEW 1: Main Brand New Version 02 (Default Storefront) */}
+      {/* VIEW 0: Version 03 — Research-Driven & Beast-Inspired Redesign (Default) */}
+      {currentView === 'v3' && (
+        <V3Page />
+      )}
+
+      {/* VIEW 1: Brand New Version 02 (Accessible via #v2) */}
       {currentView === 'v2' && (
         <V2Page />
       )}

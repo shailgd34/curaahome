@@ -67,7 +67,7 @@ const SLIDES: SlideData[] = [
         subtitle: 'Across All Preset Modes',
       },
     ],
-    image: '/Images/Blender Rotor with Strawberries and Ice.png',
+    image: '/Images/blender-rotor-strawberries-ice.png',
     alt: 'Cüraa BlendLab Pro 2.0 1200W Beast Motor Rotor with Strawberries and Ice',
   },
   {
@@ -99,7 +99,7 @@ const SLIDES: SlideData[] = [
         subtitle: 'BPA-Free Certified',
       },
     ],
-    image: '/Images/Exploded Blender Blade Assembly.png',
+    image: '/Images/exploded-blade-assembly.png',
     alt: 'Cüraa BlendLab Pro 2.0 Commercial Grade Exploded Blade Assembly',
   },
   {
@@ -131,7 +131,7 @@ const SLIDES: SlideData[] = [
         subtitle: 'Smooth Every Blend',
       },
     ],
-    image: '/Images/Six-Blade Stainless Steel Blender Assembly.png',
+    image: '/Images/six-blade-assembly.png',
     alt: 'Cüraa BlendLab Pro 2.0 Six-Blade Stainless Steel Assembly',
   },
 ];

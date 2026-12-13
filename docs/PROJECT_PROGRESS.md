@@ -366,4 +366,25 @@
   - Scaled large statistic numbers with zero cutoff or clipping for `06 blades` and `22,000 RPM`.
 - Verified live rendering via headless Chrome screenshots. Strict TypeScript check passing with 0 errors (`npx tsc --noEmit`).
 
+---
+
+## Version 03 Research-Driven & Beast-Inspired PDP (IN PROGRESS — Section by Section)
+- **Section 01: Header & Navigation (`src/v3/V3Header.tsx`)**:
+  - Preserved V1 Cüraa Crimson (`#FF003C`) sticky `64px` header and authentic white logo (`/assets/brand/logo-white.png`). Removed top dark announcement strip per stakeholder feedback.
+  - Wired all interactive actions to reusable drawers/modals (`MegaMenu`, `NavigationDropdown`, `SearchOverlay`, `LoginModal`, `CartDrawer`, `MobileNavigation`) with zero `alert()` placeholders and `>=44×44px` mobile/desktop touch targets.
+  - Set `V3Page` as default `/` & `#v3` route in `src/App.tsx` while keeping `#v1` and `#v2` accessible.
+- **Section 02: Product Hero, Gallery, Assurance & Sticky Purchase Bar (`src/v3/`)**:
+  - Built 52:48 desktop / stacked mobile layout in `V3ProductHero.tsx` aligned top-to-top with `40–48px` gutter spacing and strict 11-step right-column hierarchy.
+  - Built `V3ProductGallery.tsx` with horizontal thumbnails below a `1:1` zoomable stage, prev/next arrows, full-screen preview modal, touch swipe, and automatic Red/Grey gallery switching.
+  - Built `V3PurchaseAssurance.tsx` with a 3×2 outline icon grid inside a single subtle container and working Warranty/Returns policy modals (`V3PolicyModal.tsx`).
+  - Built full-width `V3StickyPurchaseBar.tsx` controlled via `IntersectionObserver` on Hero CTAs, synced live with variant dropdown/swatches, quantity, warranty, and `V3CartDrawer.tsx`.
+- **Complete Version 03 Refinement & Full PDP Architecture (`src/v3/`)**:
+  - Switched V3 typography system to `Anek Latin` (headings `w600`) + `Inter` (body, nav, specs, buttons `16px w600`).
+  - Updated Hero right-column order (`4.9 · 106 Verified Reviews` placed above `BlendLab Pro 2.0` title) with 2-line hover description popover, circular Red/Grey swatches, `QUANTITY` pill, Extended Warranty card, Coupons, `Add to Cart` + `Buy Now` + `Book a Live Demo` modal trigger, UPI EMI bar, PIN checker, and accordions.
+  - Moved the 6-item Purchase Assurance bar (`V3PurchaseAssurance.tsx`) below the Hero section as a full-width single horizontal row inspired by Atomberg.
+  - Built open-layout content sections strictly from verified original website copy and authentic photography: `V3IntroSection.tsx`, `V3BoxContentsSection.tsx`, `V3EngineeringSection.tsx`, `V3ApplicationsAndUsage.tsx`, `V3VideoSection.tsx`, `V3SpecsSection.tsx`, `V3ReviewsSection.tsx`, `V3FaqSection.tsx`, `V3FinalPurchaseSection.tsx`, and `V3Footer.tsx`.
+
+
+
+
 

@@ -57,6 +57,7 @@ export const ProductExplodedView: React.FC = () => {
                 ref={videoRef}
                 key="exploded-product-video-v3"
                 src="/Images/exlpodevideo.mp4?v=3"
+                poster="/Images/exploded-blade-assembly.png"
                 autoPlay
                 muted
                 loop

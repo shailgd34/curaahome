@@ -53,6 +53,8 @@ const config: Config = {
         manrope: ['"Manrope"', 'sans-serif'],
         body: ['"Instrument Sans"', 'sans-serif'],
         serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        'v3-display': ['"Anek Latin"', 'sans-serif'],
+        'v3-body': ['"Inter"', 'sans-serif'],
       },
       spacing: {
         '4.5': '1.125rem',

@@ -1,0 +1,375 @@
+{
+  "system": "Cüraa Design System",
+  "version": "1.0.0",
+  "concept": "Blend Beyond Ordinary",
+  "figmaFile": {
+    "fileKey": "QvskKRRjgJe4nfL7oihuWZ",
+    "fileUrl": "https://www.figma.com/design/QvskKRRjgJe4nfL7oihuWZ/C%C3%BCraa-%E2%80%94-Blend-Beyond-Ordinary?node-id=0-1",
+    "fileName": "Cüraa — Blend Beyond Ordinary",
+    "createdPages": [
+      { "id": "0:1", "name": "00 — Overview, Audit & Foundations" },
+      { "id": "1:4", "name": "01 — Design System & Components" },
+      { "id": "1:5", "name": "02 — Product Experience & Prototype" }
+    ],
+    "variableCollections": [
+      { "id": "VariableCollectionId:1:6", "name": "01 — Primitive Colors", "varCount": 5 },
+      { "id": "VariableCollectionId:1:12", "name": "02 — Dimensions & Spacing", "varCount": 9 }
+    ],
+    "mcpStatus": "Rate limited by Figma Starter tier quota (https://www.figma.com/files/team/1303429900419814356/all-projects?upgrade=mcp_rate_limit_paywall). All mapping and tokens ready for automated continuation upon quota reset or upgrade."
+  },
+  "components": [
+    {
+      "reactComponent": "AnnouncementBar.tsx",
+      "figmaComponent": "Navigation/AnnouncementBar",
+      "properties": {
+        "text": { "type": "TEXT", "default": "Exclusive Flat 5% Off on Cooktops" },
+        "hasControls": { "type": "BOOLEAN", "default": true }
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "alignment": "CENTER",
+        "padding": { "horizontal": 32, "vertical": 8 },
+        "horizontalSizing": "FILL",
+        "verticalSizing": "FIXED"
+      }
+    },
+    {
+      "reactComponent": "Header.tsx",
+      "figmaComponent": "Navigation/Header/Desktop",
+      "properties": {
+        "isSticky": { "type": "BOOLEAN", "default": true },
+        "cartCount": { "type": "TEXT", "default": "1" }
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "alignment": "CENTER",
+        "padding": { "horizontal": 60, "vertical": 0 },
+        "horizontalSizing": "FIXED",
+        "verticalSizing": "FIXED"
+      }
+    },
+    {
+      "reactComponent": "MegaMenu.tsx",
+      "figmaComponent": "Navigation/MegaMenu",
+      "states": ["Closed", "Open"],
+      "properties": {
+        "activeCategory": { "type": "TEXT", "default": "Blend & Mix" }
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "padding": { "all": 32 },
+        "gap": 32,
+        "horizontalSizing": "FILL"
+      }
+    },
+    {
+      "reactComponent": "MegaMenuProductCard.tsx",
+      "figmaComponent": "Navigation/MegaMenu/ProductCard",
+      "states": ["Default", "Hover"],
+      "properties": {
+        "title": { "type": "TEXT", "default": "BlendLabPro 2.0" },
+        "price": { "type": "TEXT", "default": "₹5,699" },
+        "badge": { "type": "TEXT", "default": "Flagship" }
+      },
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "padding": { "all": 14 },
+        "gap": 10,
+        "horizontalSizing": "FILL"
+      }
+    },
+    {
+      "reactComponent": "NavigationDropdown.tsx",
+      "figmaComponent": "Navigation/Dropdown",
+      "states": ["Closed", "Open"],
+      "properties": {
+        "title": { "type": "TEXT", "default": "Warranty" }
+      },
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "padding": { "all": 10 },
+        "gap": 4,
+        "horizontalSizing": "FIXED"
+      }
+    },
+    {
+      "reactComponent": "MobileHeader.tsx",
+      "figmaComponent": "Navigation/Header/Mobile",
+      "properties": {
+        "cartCount": { "type": "TEXT", "default": "1" }
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "alignment": "CENTER",
+        "padding": { "horizontal": 20, "vertical": 0 },
+        "horizontalSizing": "FIXED",
+        "verticalSizing": "FIXED"
+      }
+    },
+    {
+      "reactComponent": "MobileNavigation.tsx",
+      "figmaComponent": "Navigation/MobileDrawer",
+      "states": ["Root", "Categories", "Products"],
+      "properties": {
+        "activeView": { "type": "TEXT", "default": "Root" }
+      },
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "padding": { "all": 20 },
+        "gap": 16,
+        "horizontalSizing": "FIXED",
+        "verticalSizing": "FILL"
+      }
+    },
+    {
+      "reactComponent": "SearchOverlay.tsx",
+      "figmaComponent": "Navigation/SearchOverlay",
+      "states": ["Empty", "Typing", "Results"],
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "padding": { "vertical": 24, "horizontal": 60 },
+        "horizontalSizing": "FILL"
+      }
+    },
+    {
+      "reactComponent": "Button.tsx",
+      "figmaComponent": "UI/Button",
+      "variants": ["Primary", "Secondary", "Outline", "Ghost", "Inverse"],
+      "sizes": ["Small", "Medium", "Large"],
+      "states": ["Default", "Hover", "Pressed", "Focus", "Disabled", "Loading"],
+      "properties": {
+        "label": { "type": "TEXT", "default": "Button" },
+        "leadingIcon": { "type": "BOOLEAN", "default": false },
+        "trailingIcon": { "type": "BOOLEAN", "default": false },
+        "isLoading": { "type": "BOOLEAN", "default": false },
+        "fullWidth": { "type": "BOOLEAN", "default": false }
+      },
+      "designTokens": {
+        "backgroundColor": "color.brand.primary",
+        "borderRadius": "radius.md",
+        "fontFamily": "typography.fontFamily.body",
+        "fontSize": "typography.scale.button.fontSize"
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "alignment": "CENTER",
+        "padding": { "horizontal": 20, "vertical": 12 },
+        "gap": 8,
+        "horizontalSizing": "HUG",
+        "verticalSizing": "HUG"
+      },
+      "responsive": "Full width on mobile purchase buttons (390px)"
+    },
+    {
+      "reactComponent": "IconButton.tsx",
+      "figmaComponent": "UI/IconButton",
+      "variants": ["Primary", "Secondary", "Outline", "Ghost"],
+      "sizes": ["Small", "Medium", "Large"],
+      "states": ["Default", "Hover", "Pressed", "Focus", "Disabled"],
+      "properties": {
+        "label": { "type": "TEXT", "default": "Action" },
+        "icon": { "type": "INSTANCE_SWAP" }
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "alignment": "CENTER",
+        "padding": { "all": 8 },
+        "horizontalSizing": "FIXED",
+        "verticalSizing": "FIXED"
+      }
+    },
+    {
+      "reactComponent": "Badge.tsx",
+      "figmaComponent": "UI/Badge",
+      "variants": ["Brand", "Neutral", "Success", "Warning", "Outline"],
+      "sizes": ["Small", "Medium"],
+      "properties": {
+        "label": { "type": "TEXT", "default": "Badge" },
+        "hasIcon": { "type": "BOOLEAN", "default": false }
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "alignment": "CENTER",
+        "padding": { "horizontal": 10, "vertical": 4 },
+        "gap": 6,
+        "horizontalSizing": "HUG",
+        "verticalSizing": "HUG"
+      }
+    },
+    {
+      "reactComponent": "Input.tsx",
+      "figmaComponent": "UI/Input",
+      "states": ["Default", "Hover", "Focus", "Error", "Disabled"],
+      "properties": {
+        "label": { "type": "TEXT", "default": "Label" },
+        "placeholder": { "type": "TEXT", "default": "Placeholder..." },
+        "error": { "type": "TEXT", "default": "" }
+      },
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "gap": 6,
+        "horizontalSizing": "FILL"
+      }
+    },
+    {
+      "reactComponent": "ColorSwatch.tsx",
+      "figmaComponent": "Product/ColorSwatch",
+      "variants": ["Crimson Red", "Slate Grey"],
+      "states": ["Default", "Hover", "Selected"],
+      "properties": {
+        "isSelected": { "type": "BOOLEAN", "default": false },
+        "color": { "type": "COLOR" }
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "alignment": "CENTER",
+        "padding": { "all": 2 },
+        "horizontalSizing": "FIXED",
+        "verticalSizing": "FIXED"
+      }
+    },
+    {
+      "reactComponent": "QuantitySelector.tsx",
+      "figmaComponent": "Product/QuantitySelector",
+      "properties": {
+        "value": { "type": "TEXT", "default": "1" }
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "alignment": "CENTER",
+        "padding": { "horizontal": 8, "vertical": 4 },
+        "gap": 12,
+        "horizontalSizing": "HUG",
+        "verticalSizing": "FIXED"
+      }
+    },
+    {
+      "reactComponent": "Rating.tsx",
+      "figmaComponent": "Product/Rating",
+      "properties": {
+        "score": { "type": "TEXT", "default": "4.8" },
+        "reviews": { "type": "TEXT", "default": "(1,428)" }
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "alignment": "CENTER",
+        "gap": 6,
+        "horizontalSizing": "HUG"
+      }
+    },
+    {
+      "reactComponent": "PriceDisplay.tsx",
+      "figmaComponent": "Product/PriceDisplay",
+      "sizes": ["Small", "Medium", "Large", "Display"],
+      "properties": {
+        "currentPrice": { "type": "TEXT", "default": "₹5,699" },
+        "originalPrice": { "type": "TEXT", "default": "₹8,999" },
+        "discount": { "type": "TEXT", "default": "37% OFF" }
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "alignment": "BASELINE",
+        "gap": 10,
+        "horizontalSizing": "HUG"
+      }
+    },
+    {
+      "reactComponent": "ProductCard.tsx",
+      "figmaComponent": "Product/Card",
+      "properties": {
+        "title": { "type": "TEXT", "default": "BlendLabPro 2.0" },
+        "badge": { "type": "TEXT", "default": "Flagship" },
+        "image": { "type": "IMAGE" }
+      },
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "padding": { "all": 20 },
+        "gap": 16,
+        "horizontalSizing": "FILL"
+      }
+    },
+    {
+      "reactComponent": "Accordion.tsx",
+      "figmaComponent": "UI/Accordion",
+      "states": ["Collapsed", "Expanded"],
+      "properties": {
+        "title": { "type": "TEXT", "default": "Accordion Title" },
+        "content": { "type": "TEXT", "default": "Accordion body copy..." }
+      },
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "padding": { "vertical": 16 },
+        "horizontalSizing": "FILL"
+      }
+    },
+    {
+      "reactComponent": "Tabs.tsx",
+      "figmaComponent": "UI/Tabs",
+      "properties": {
+        "activeTab": { "type": "TEXT", "default": "Tab 1" }
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "gap": 24,
+        "horizontalSizing": "FILL"
+      }
+    },
+    {
+      "reactComponent": "ProductSectionNavigation.tsx",
+      "figmaComponent": "Navigation/SectionNav",
+      "properties": {
+        "activeSection": { "type": "TEXT", "default": "Overview" }
+      },
+      "autoLayout": {
+        "direction": "HORIZONTAL",
+        "gap": 12,
+        "padding": { "horizontal": 60, "vertical": 8 },
+        "horizontalSizing": "FILL",
+        "verticalSizing": "FIXED"
+      }
+    },
+    {
+      "reactComponent": "ProductStorytelling.tsx",
+      "figmaComponent": "Story/ProductStorytelling",
+      "properties": {
+        "layout": { "type": "TEXT", "default": "Compact Editorial Image Grid" },
+        "rows": { "type": "NUMBER", "default": 6 }
+      },
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "gap": 16,
+        "padding": { "horizontal": 60, "vertical": 48 },
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG"
+      }
+    },
+    {
+      "reactComponent": "StoryImageGrid.tsx",
+      "figmaComponent": "Story/StoryImageGrid",
+      "properties": {
+        "columns": { "type": "NUMBER", "default": 12 },
+        "gap": { "type": "NUMBER", "default": 16 }
+      },
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "gap": 16,
+        "horizontalSizing": "FILL",
+        "verticalSizing": "HUG"
+      }
+    },
+    {
+      "reactComponent": "ImageLightbox.tsx",
+      "figmaComponent": "Story/ImageLightbox",
+      "properties": {
+        "isOpen": { "type": "BOOLEAN", "default": false },
+        "currentIndex": { "type": "NUMBER", "default": 0 }
+      },
+      "autoLayout": {
+        "direction": "VERTICAL",
+        "alignment": "CENTER",
+        "horizontalSizing": "FILL",
+        "verticalSizing": "FILL"
+      }
+    }
+  ]
+}
